@@ -1,0 +1,99 @@
+{
+  "name": "@istarry/dsh-workbuddy-suite",
+  "version": "1.6.1",
+  "description": "DeepSeek Harness 插件：接入 WorkBuddy 与豆包的账号登录、模型、每日签到、成长中心自动化与额度看板。",
+  "author": "iStarryDust",
+  "homepage": "https://github.com/iStarryDust/dsh-workbuddy-suite#readme",
+  "bugs": {
+    "url": "https://github.com/iStarryDust/dsh-workbuddy-suite/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "workbuddy",
+    "doubao",
+    "llm",
+    "provider",
+    "checkin",
+    "growth"
+  ],
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-workbuddy-suite": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "workbuddy-discovery.js",
+    "workbuddy-auth.js",
+    "workbuddy-credits.js",
+    "workbuddy-web.js",
+    "client.js",
+    "cli.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "lib/*.js",
+    "docs/*.md",
+    "docs/images/*",
+    "README.md",
+    "LICENSE",
+    "doubao/*.js",
+    "doubao/LICENSE-plus",
+    "doubao/THIRD_PARTY_NOTICES.md",
+    "workbuddy-checkin.js",
+    "workbuddy-usage.js",
+    "workbuddy-usage-web.js",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check lib/growth.js && node --check lib/render.js && node --check lib/growth-layer.js && node --check workbuddy-auth.js && node --check workbuddy-web.js && node --check workbuddy-credits.js && node --check workbuddy-discovery.js && node --check client.js && node --check cli.js && node --check workbuddy-checkin.js && node --check workbuddy-usage.js && node --check workbuddy-usage-web.js && node --check lib/doubao-growth-layer.js && node --check lib/doubao-render.js && node --check doubao/provider.js"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": "*"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "^0.87.1",
+    "pnpm": "11.19.0",
+    "yaml": "2.9.0",
+    "@deepseek-ai/dsh-credentials": "*",
+    "@deepseek-ai/dsh-launch-environment": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-llm-pi-ai": "*",
+    "@deepseek-ai/dsh-settings": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iStarryDust/dsh-workbuddy-suite.git"
+  },
+  "license": "MIT"
+}

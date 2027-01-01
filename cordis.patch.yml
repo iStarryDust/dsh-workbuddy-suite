@@ -1,0 +1,18 @@
+# WorkBuddy 一站式套件
+#
+# 一个条目同时提供两件事：
+#   1. 模型接入与登录（原本由 @axiaohungry/dsh-llm-workbuddy 提供）
+#   2. 成长中心签到自动化（签到 / 旅行 / 兑换 / 抽奖 / 盲盒）
+#
+# 合成一个条目的是因为两者共用同一份登录凭据：登录一次，
+# 模型能对话，签到也能跑。分开装反而要维护两条 bundle 和两份凭据。
+- id: llm-pi-ai
+  disabled: !!js >-
+    !ctx.get('profileContext')?.installAnchor ||
+    Number(JSON.parse(process.getBuiltinModule('fs').readFileSync(
+    ctx.get('profileContext').installAnchor, 'utf8')).version
+    .match(/^0\.1\.(\d+)/)?.[1] ?? 7) < 7
+
+- insert:
+    - id: llm-workbuddy
+      name: '@istarry/dsh-workbuddy-suite'

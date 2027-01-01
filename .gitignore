@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Local-only backups and build caches
+_not-for-publish/
+.versions/
+.build/
+*.bak
+*.bak-*
+
+# Environment and logs
+.env
+.env.*
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db

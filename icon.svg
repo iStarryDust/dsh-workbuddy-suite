@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ad9c4"/>
+      <stop offset="1" stop-color="#3aa8a0"/>
+    </linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98e"/>
+      <stop offset="1" stop-color="#f0a83c"/>
+    </linearGradient>
+  </defs>
+  <!-- 猫头轮廓（签到层） -->
+  <path d="M11 25 L15 8 L26 17 H38 L49 8 L53 25 C57 31 57 41 53 47 C49 55 39 59 32 59 C25 59 15 55 11 47 C7 41 7 31 11 25 Z"
+        fill="url(#g)"/>
+  <!-- 面罩 -->
+  <rect x="17" y="28" width="30" height="13" rx="6.5" fill="#0d2b2a"/>
+  <!-- 眼睛光带 -->
+  <rect x="21" y="32.5" width="22" height="3" rx="1.5" fill="#5ef2d6"/>
+  <!-- 右上角礼物标记（盲盒 / 奖励） -->
+  <g transform="translate(41 6)">
+    <rect x="0" y="4" width="15" height="12" rx="2" fill="url(#h)"/>
+    <rect x="5.5" y="4" width="4" height="12" fill="#b9791f" opacity="0.55"/>
+    <rect x="0" y="2" width="15" height="4" rx="1.5" fill="#ffcf7a"/>
+  </g>
+</svg>
